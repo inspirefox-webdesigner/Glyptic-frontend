@@ -1,0 +1,8 @@
+# Apache rewrite rules for Glyptic.in
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Route /project-library and any subpaths to project-library.html
+  RewriteRule ^project-library(/.*)?$ project-library.html [L,QSA]
+</IfModule>
