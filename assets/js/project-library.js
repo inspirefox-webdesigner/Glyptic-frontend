@@ -9,7 +9,8 @@
 
 class ProjectLibraryApp {
   constructor() {
-    this.apiBase = window.API_CONFIG ? window.API_CONFIG.API_BASE : 'http://localhost:5000/api';
+    // this.apiBase = window.API_CONFIG ? window.API_CONFIG.API_BASE : 'http://localhost:5000/api';
+    this.apiBase = 'https://api.glyptic.in/api';
     this.statesData = [];
     this.currentRoute = { view: 'map', stateSlug: null, projectSlug: null };
     this.stateFilter = { search: '', category: 'all', industry: 'all', year: 'all', productType: 'all', page: 1 };
@@ -125,14 +126,21 @@ class ProjectLibraryApp {
   }
 
   // Helper to format backend uploaded image URL
-  getImageUrl(filename) {
-    if (!filename) return 'assets/img/hero/glyptic-hero-background.jpg';
-    if (filename.startsWith('http://') || filename.startsWith('https://') || filename.startsWith('/uploads/')) {
-      return filename;
-    }
-    const backendRoot = this.apiBase.replace('/api', '');
-    return `${backendRoot}/uploads/${filename}`;
+getImageUrl(filename) {
+  if (!filename) return 'assets/img/hero/glyptic-hero-background.jpg';
+
+  if (filename.startsWith('http://') || filename.startsWith('https://')) {
+    return filename;
   }
+
+  const cleanPath = filename.replace(/^\/+/, '');
+
+  if (cleanPath.startsWith('uploads/')) {
+    return `https://api.glyptic.in/${cleanPath}`;
+  }
+
+  return `https://api.glyptic.in/uploads/${cleanPath}`;
+}
 
   getDocumentDownloadUrl(projectDocument) {
     const filename = (projectDocument?.file || '').split('/').pop();
